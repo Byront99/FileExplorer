@@ -1,0 +1,95 @@
+<div class="container-fluid py-4 d-flex flex-column" style="height: 100vh;">
+  <h4 class="mb-3 fw-bold">
+    <span class="text-primary">&#128193;</span> File Explorer
+  </h4>
+
+  <!-- Path input bar -->
+  <div class="input-group mb-3">
+    <button
+      class="btn btn-outline-secondary"
+      type="button"
+      [disabled]="!canGoUp()"
+      (click)="goUp()"
+      title="Go up one level"
+    >
+      &#8593; Up
+    </button>
+    <input
+      type="text"
+      class="form-control font-monospace"
+      [(ngModel)]="manualPath"
+      (keydown.enter)="submitManualPath()"
+      placeholder="Enter a path and press Enter"
+    />
+    <button class="btn btn-primary" type="button" (click)="submitManualPath()">Go</button>
+  </div>
+
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-2">
+    <ol class="breadcrumb mb-0">
+      <li
+        *ngFor="let crumb of breadcrumbs; let last = last"
+        class="breadcrumb-item"
+        [class.active]="last"
+        [class.breadcrumb-link]="!last"
+        (click)="!last && navigateTo(crumb.path)"
+      >
+        {{ crumb.label }}
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger">&#9888; {{ error }}</div>
+
+  <!-- Status line -->
+  <small class="text-muted mb-2">
+    Showing {{ entries.length | number }} of {{ totalCount | number }} items
+    <span *ngIf="loading" class="ms-2 spinner-border spinner-border-sm text-primary"></span>
+  </small>
+
+  <!-- Virtual-scrolled list: renders only visible rows, scrolls all 100k smoothly -->
+  <div class="file-list-wrapper flex-grow-1 border rounded">
+    <!-- Header row -->
+    <div class="file-row file-header">
+      <div class="col-name">Name</div>
+      <div class="col-type">Type</div>
+      <div class="col-size">Size</div>
+      <div class="col-ext">Ext</div>
+      <div class="col-perms">Permissions</div>
+      <div class="col-date">Created</div>
+    </div>
+
+    <cdk-virtual-scroll-viewport
+      itemSize="38"
+      class="file-viewport"
+      (scrolledIndexChange)="onScrolledIndexChange($event)"
+    >
+      <div
+        *cdkVirtualFor="let entry of entries; trackBy: trackByPath"
+        class="file-row"
+        [class.is-directory]="entry.type === 'DIRECTORY'"
+        (click)="navigate(entry)"
+      >
+        <div class="col-name text-truncate">
+          <span class="icon">{{ entry.type === 'DIRECTORY' ? '&#128193;' : '&#128196;' }}</span>
+          {{ entry.name }}
+        </div>
+        <div class="col-type">
+          <span
+            class="badge"
+            [class.bg-warning]="entry.type === 'DIRECTORY'"
+            [class.text-dark]="entry.type === 'DIRECTORY'"
+            [class.bg-secondary]="entry.type === 'FILE'"
+          >
+            {{ entry.type }}
+          </span>
+        </div>
+        <div class="col-size">{{ formatSize(entry.size) }}</div>
+        <div class="col-ext">{{ entry.extension || '—' }}</div>
+        <div class="col-perms"><code>{{ entry.permissions }}</code></div>
+        <div class="col-date">{{ entry.createdAt ? (entry.createdAt | date: 'yyyy-MM-dd HH:mm') : '—' }}</div>
+      </div>
+    </cdk-virtual-scroll-viewport>
+  </div>
+</div>

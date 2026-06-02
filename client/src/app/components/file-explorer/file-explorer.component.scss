@@ -1,0 +1,51 @@
+.file-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  min-height: 0; // allow flex child to shrink so the viewport can scroll
+}
+
+.file-viewport {
+  flex: 1 1 auto;
+  height: 100%;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid #eee;
+  font-size: 0.85rem;
+  white-space: nowrap;
+
+  > div {
+    padding-right: 0.5rem;
+    overflow: hidden;
+  }
+
+  .col-name  { flex: 3 1 0; min-width: 0; }
+  .col-type  { flex: 1 0 90px; }
+  .col-size  { flex: 1 0 90px; }
+  .col-ext   { flex: 1 0 70px; }
+  .col-perms { flex: 1 0 120px; }
+  .col-date  { flex: 1 0 140px; }
+
+  &.is-directory {
+    cursor: pointer;
+    font-weight: 500;
+    &:hover { background-color: #e9ecef; }
+  }
+}
+
+.file-header {
+  background-color: #343a40;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.icon { margin-right: 6px; }

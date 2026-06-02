@@ -1,0 +1,43 @@
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.breadcrumb-item {
+  cursor: default;
+}
+
+.breadcrumb-link {
+  cursor: pointer;
+  &:hover { text-decoration: underline; color: #0d6efd; }
+}
+
+.file-table {
+  font-size: 0.875rem;
+
+  thead th {
+    background-color: #343a40;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    cursor: default;
+    transition: background-color 0.15s;
+
+    &.is-directory {
+      cursor: pointer;
+      font-weight: 500;
+      &:hover { background-color: #e9ecef; }
+    }
+  }
+
+  .icon { margin-right: 6px; }
+}
+
+.spinner-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}

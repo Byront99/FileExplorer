@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  api:
+    build: ./api
+    container_name: jobjack-api
+    ports:
+      - '4000:4000'
+    volumes:
+      - /:/host:ro   # expose host filesystem read-only into the container
+    environment:
+      - HOST_ROOT=/host
+      - PORT=4000
+    networks:
+      - jobjack-net
+
+  client:
+    build: ./client
+    container_name: jobjack-client
+    ports:
+      - '8080:80'
+    depends_on:
+      - api
+    networks:
+      - jobjack-net
+
+networks:
+  jobjack-net:
+    driver: bridge
